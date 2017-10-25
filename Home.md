@@ -1,3 +1,5 @@
+Contexto para adaptar o projeto: https://github.com/frictionlessdata/tableschema-php/issues/35
+
 Ferramentas para construir os datapacks:
 
 * Construção por formulário e amostragem: ...
