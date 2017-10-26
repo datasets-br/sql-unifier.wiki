@@ -9,3 +9,10 @@ csvsql --db \
 ...
 ```
 
+Problems using `csvsql`:
+* performance1, of remote insert: ideal is to get CSV datasets in the server, or transfer the isert scripts... So need option to generate SQL script. See [csvsql --insert](http://csvkit.readthedocs.io/en/1.0.2/scripts/csvsql.html), "Only valid when --db is specified".
+* performance2: compare usual local insert (10 or more columns table) with insert of rows with JSONb arrays.
+* performance3: chunks of values in some inserts is better tham many inserts.
+* performance3: connecting and .
+ 
+ 
