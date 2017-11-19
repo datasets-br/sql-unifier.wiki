@@ -1,0 +1,94 @@
+## Remembers
+* Transform intenal dataset hierarchy representation (pointerns) into JSON: https://stackoverflow.com/a/24610926/287948
+
+* Adaptation context for a project: https://github.com/frictionlessdata/tableschema-php/issues/35
+
+Tools for datapacks:
+* Forms from samples: ...?? where?
+* CSV validation of datapack: https://github.com/frictionlessdata/goodtables-py
+* Online visualization: 
+* Pandas reader: https://github.com/rgieseke/pandas-datapackage-reader
+
+Tools for help sql-unifier:
+* An API to expose by SQL: http://docs.datahub.io/developers/api/ 
+* ...
+
+----
+## WHAT and WHY ... Expanding (draft)
+
+***WHAT***
+
+* Transform *standard datasets* into standard SQL tables.
+
+* Esasy to build new datasets as a mix-dataset from standard ones, knowing or modeling relationships (SQL JOINS, etc.).
+
+* Offer  "standard SQL VIEWs" (table names and column names), for dataset SQL-representation and for  standardized  mix-dataset (natural JOINS).
+
+* Offer a simple universal *data-transformation language* (SQL!) to describe, in a  standard and [reproductible way](https://en.wikipedia.org/wiki/Reproducibility), the [data provenance](https://en.wikipedia.org/wiki/Data_lineage) of my datasets (and perhaps any standard dataset).
+
+* See standard [Datasets](https://github.com/datasets) and [Datasets-BR](https://github.com/datasets-br) as an "ecossystem of reliable data" that have long-term  [digital preservation](https://en.wikipedia.org/wiki/Digital_preservation)  at *git* repositories, and an enhanced access by standard [class modeling](https://en.wikipedia.org/wiki/Class_diagram), standard  API interfaces (as GraphQL with [PostGraphQL](https://github.com/postgraphql/postgraphql)), or consuming it as standard SQL tables.
+
+* ...
+
+***WHY***
+
+* To be portable: all datasets in one table.
+
+* To be easy for me: I like SQL, and there are costs of test and learning to use other (non-standard) tools like CSVkit.
+
+* To be easy to produce new mix-datasets, in a realiable and standaerd way.
+
+* To be easy to use the Datasets in PostgreSQL databases, as an independent, refreshable and flexible SQL-SCHEMA.
+
+* To be easy to offer the Datasets for my users, in standard APIs.
+
+* ...
+
+
+-----
+
+
+----
+
+## ... Expanding (draft)
+
+Perhaps a WHAT/WHY list offer good clues about the ideia and its context...  But a *wish list* or a "real life near-to-implement list"?  Below a first draft of what I am implementing as proof of concept.
+
+***WHAT***
+
+* Transfer *standard Datasets* to PostgreSQL database, transforming it into to fast, reliable and compact data-representations (CSV lines as JSONb arrays).
+
+* Offer  "standard SQL VIEWs" (standard *table names* and *column names*) for the dataset SQL-representation.<br/>PS: so also offer a simple universal *data-transformation language* (SQL) to describe, in a  standard and [reproductible way](https://en.wikipedia.org/wiki/Reproducibility), the [data provenance](https://en.wikipedia.org/wiki/Data_lineage) of my datasets (and perhaps any standard dataset).
+
+* Do [class modeling](https://en.wikipedia.org/wiki/Class_diagram) of all datasets. (illustred below from   [sql-unifier/src/Appendix](https://github.com/datasets-br/sql-unifier/tree/master/src#appendix).). 
+
+* Build (easy to) new datasets, as a mixed-datasets, from standard ones, knowing or modeling relationships (SQL JOINS, etc.). See illustration bellow.
+
+* See standard [Datasets](https://github.com/datasets) and [Datasets-BR](https://github.com/datasets-br) as an "ecossystem of reliable data" that have long-term  [digital preservation](https://en.wikipedia.org/wiki/Digital_preservation)  at *git* repositories, and an enhanced access by standard [class modeling](https://en.wikipedia.org/wiki/Class_diagram), standard  API interfaces (as GraphQL with [PostGraphQL](https://github.com/postgraphql/postgraphql)), or consuming it as standard SQL tables.
+
+* ...
+
+***WHY***
+
+* To be portable: all datasets in one table.
+
+* To be easy for me: I like SQL, and there are costs of test and learning to use other (non-standard) tools like CSVkit.
+
+* To be easy to produce new mix-datasets, in a realiable and standaerd way.
+
+* To be easy to use the Datasets in PostgreSQL databases, as an independent, refreshable and flexible SQL-SCHEMA.
+
+* To be easy to offer the Datasets for my users, in standard APIs.
+
+* ...
+
+
+-----
+Links
+
+![](https://camo.githubusercontent.com/38c18e4e29b1875125ba9fdeca1f47f700719309/68747470733a2f2f79756d6c2e6d652f37626138663135662e706e67)
+
+See datasets as diagrams:
+[ ![](https://yuml.me/8fbb7469.png) ](https://github.com/datasets-br/sql-unifier/tree/master/src#see-datasets-as-diagrams)
+
+
