@@ -2,6 +2,9 @@
 
 ## How to use in terminal (configs)
 
+---------
+
+[[_OLD TRASHes and DRAFTs]]
 
 
 
