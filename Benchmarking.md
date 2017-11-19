@@ -6,17 +6,49 @@ CREATE SCHEMA bench1;
 -- ... do all ... drop schema.
 ```
 
+Examples from [v0.1.0](https://github.com/datasets-br/sql-unifier/releases/tag/v0.1.0), to compare "all in one array": `select * from dataset.vmeta_summary`,
+
+id |             urn              |          pkey          | lang | n_cols | n_rows 
+----|------------------------------|------------------------|------|--------|--------
+ 15 | datasets-br:br_city_codes    | state/lexLabel         | pt   |      9 |   5570
+ 11 | datasets:country_codes       |                        |      |     56 |    250
+ 12 | datasets:world_cities        | geonameid              |      |      4 |  23018
+  1 | lexml:autoridade             | id                     | pt   |      9 |    601
+  3 | lexml:tipodocumento          | id                     | pt   |      9 |   2372
+
+```sql
+CREATE TABLE bench1.br_city_codes AS SELECT c FROM dataset.big WHERE source=15; -- 5570
+CREATE TABLE bench1.br_city_codes_array AS 
+  SELECT jsonb_agg(c) as x FROM dataset.big WHERE source=15; -- 1
+
+CREATE TABLE bench1.country_codes AS SELECT c FROM dataset.big WHERE source=11; -- 250
+CREATE TABLE bench1.country_codes_array AS 
+  SELECT jsonb_agg(c) as x FROM dataset.big WHERE source=11; -- 1
+
+CREATE TABLE bench1.world_cities AS SELECT c FROM dataset.big WHERE source=12; -- 23018
+CREATE TABLE bench1.world_cities_array AS 
+  SELECT jsonb_agg(c) as x FROM dataset.big WHERE source=12; -- 1
+```
+
 ## Disk-usage
 
 Based on SQL-VIEWs `pgvw_class_usage` and `pgvw_nsclass_usage` of [step1-lib.sql](https://github.com/datasets-br/sql-unifier/blob/master/src/step1-lib.sql).
 
-Examples from [v0.1.0](https://github.com/datasets-br/sql-unifier/releases/tag/v0.1.0), to compare "all in one array": 
+Example:  `SELECT * FROM pgvw_class_usage WHERE nspname='bench1' AND relname LIKE 'world_cit%';`. Result: "table_size=8192 bytes" for *world_cities_array* (one array) and "2056 kB" for *world_cities* (many rows).
 
-* "datasets.world_cities" (id=12). 
+RESULTS:
 
-   1. Check `dataset.big` disk-usage with this table. `CREATE TABLE bench1.world_cities_lite AS SELECT c FROM dataset.big WHERE source=12;`... Check usage with  `SELECT * FROM pgvw_class_usage WHERE nspname='bench1' AND relname LIKE 'world_cit%';`. Result: "table_size=2056 kB".
+relname       | total_bytes | table_bytes | table_size | percent
+--------------|-------------|-------------|------------|------
+br_city_codes       |      761856 |      753664 | 736 kB| 100%
+br_city_codes_array |      262144 |        8192 | 8192 bytes| ~1%
+country_codes       |      204800 |      196608 | 192 kB| 100%
+country_codes_array |      106496 |        8192 | 8192 bytes| ~4%
+world_cities   |     2113536 |     2105344 | 2056 kB| 100%
+world_cities_array  |      507904 |        8192 | 8192 bytes| ~0.4%
 
-   2. Check "all rows in one JSONb-array". `CREATE TABLE bench1.world_cities_array AS SELECT JSONb_agg(c) as x FROM dataset.big WHERE source=12;`... Check usage with  `SELECT * FROM pgvw_class_usage WHERE nspname='bench1' AND relname LIKE 'world_cit%array';`. Result: "table_size=8192 bytes". So ~8Kb, them 8/2056 ~ **0,4%** of rows!
+There  8192 bytes ~ 8Kb.
+
 
 ## Performance
 Based  on EXPLAIN ANALYZE. 
