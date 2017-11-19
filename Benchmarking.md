@@ -6,7 +6,7 @@ CREATE SCHEMA bench1;
 -- ... do all ... drop schema.
 ```
 
-Examples from [v0.1.0](https://github.com/datasets-br/sql-unifier/releases/tag/v0.1.0), to compare "all in one array": `select * from dataset.vmeta_summary`,
+Examples from old [**v0.1.0**](https://github.com/datasets-br/sql-unifier/releases/tag/v0.1.0), to compare "all in one array": `select * from dataset.vmeta_summary`,
 
 id  |             urn              |          pkey          | lang | n_cols | n_rows 
 ----|------------------------------|------------------------|------|--------|--------
