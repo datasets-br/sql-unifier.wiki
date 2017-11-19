@@ -17,11 +17,17 @@ id |             urn              |          pkey          | lang | n_cols | n_r
   3 | lexml:tipodocumento          | id                     | pt   |      9 |   2372
 
 ```sql
-CREATE TABLE bench1.br_city_codes AS SELECT c FROM dataset.big WHERE source=15; -- 5570
+CREATE TABLE bench1.br_city_codes AS 
+  SELECT c FROM dataset.big WHERE source=15; -- 5570
+CREATE TABLE bench1.vw_br_city_codes AS 
+  SELECT * FROM dataset.vw_br_city_codes; -- 5570
 CREATE TABLE bench1.br_city_codes_array AS 
   SELECT jsonb_agg(c) as x FROM dataset.big WHERE source=15; -- 1
 
-CREATE TABLE bench1.country_codes AS SELECT c FROM dataset.big WHERE source=11; -- 250
+CREATE TABLE bench1.country_codes AS 
+  SELECT c FROM dataset.big WHERE source=11; -- 250
+CREATE TABLE bench1.vw_country_codes AS 
+  SELECT * FROM dataset.vw_country_codes; -- 250
 CREATE TABLE bench1.country_codes_array AS 
   SELECT jsonb_agg(c) as x FROM dataset.big WHERE source=11; -- 1
 
@@ -41,8 +47,10 @@ RESULTS:
 relname       | total_bytes | table_bytes | table_size | percent
 --------------|-------------|-------------|------------|------
 br_city_codes       |      761856 |      753664 | 736 kB| 100%
+vw_br_city_codes    |      606208 |      598016 | 584 kB| 79%
 br_city_codes_array |      262144 |        8192 | 8192 bytes| ~1%
 country_codes       |      204800 |      196608 | 192 kB| 100%
+vw_country_codes    |      155648 |      147456 | 144 kB| 75%
 country_codes_array |      106496 |        8192 | 8192 bytes| ~4%
 world_cities   |     2113536 |     2105344 | 2056 kB| 100%
 world_cities_array  |      507904 |        8192 | 8192 bytes| ~0.4%
