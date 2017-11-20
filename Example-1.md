@@ -20,7 +20,7 @@ Example of `conf.json`  and resulting summary.
 
 After run all as showed by [[How to install]], you get at terminal two tables of summarizations:
 
- id |               urn               |          pkey          |   jtd   | n_cols | n_rows 
+ id |          (ns) urn               |          pkey          |   jtd   | n_cols | n_rows 
 ----|---------------------------------|------------------------|---------|--------|--------
   1 | (2)lexml:autoridade             | id                     | tab-aoa |      9 |    601
   4 | (2)lexml:evento                 | id                     | tab-aoa |      9 |     14
@@ -38,7 +38,9 @@ After run all as showed by [[How to install]], you get at terminal two tables of
  14 | (4)datasets-br:br_city_synonyms | state/lexLabel/synonym | tab-aoa |      5 |     26
  13 | (4)datasets-br:br_state_codes   | id                     | tab-aoa |     15 |     33
 
-This 15 rows-summary was obtained by `select * from dataset.vmeta_summary`.
+This 15 rows-summary was obtained by `select * from dataset.vmeta_summary`. The first column is the *source-id*, `id` at `dataset.meta` table. The *(ns)* is the namespace-ID, used to labeling the SQL-VIEWs, to avoid long names, so for the first the view name is `dataset.vw2_autoridade`. When dataset is in the "empty namespace" (default or forced when using "all namespaces as default" flag, *useAllNsAsDft*) the view name will be `dataset.vw_autoridade`.
+
+URN is only a short to "nameSpace:datasetName", using a string with some [URN](https://en.wikipedia.org/wiki/Uniform_Resource_Name) conventions. Next coluns in the summary are *pkey* for the primary-keys when exists, and jtd for [[JSON Type Definition]] used in the `dataset.big.j` internal structure; *cols* show the "number of coluns" (fields) and *rows* the number of lines of data.
 
  nspname | n_tables | total_bytes | table_bytes | table_size 
 ---------|----------|-------------|-------------|------------
