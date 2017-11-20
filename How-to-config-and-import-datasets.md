@@ -6,7 +6,7 @@ You can import to `dataset.big` table any dataset prepared with a [standard `dat
 and, when your local CSV files have no *datapackage* descriptor.  
 
 ## The `conf.json` file
-With distribution at v0.2 we have,
+With distribution, and at [[Example 1]], we have,
 
 ```json
   "db": "postgresql://postgres:postgres@localhost:5432/trydatasets",
@@ -66,3 +66,9 @@ Other conf.json example:
 * `"local"` lists the local folders containing usual `datapackage.json` at root, so all other behaviours are the same tham Github's. 
 
 * `"local-csv"` poits directly a CSV files, with no *datapackage* descriptor. So, some more information is necessary. Most commom is the CSV-separator. The name is used to define dataset's namespace.
+
+## Associated importation
+
+The configuration and first output results are at [[Example 1]].  
+
+...
