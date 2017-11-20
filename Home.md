@@ -1,6 +1,11 @@
-## How to use in SQL (all)
 
-## How to use in terminal (configs)
+* [[GUIDE]] (How to's)
+
+  * [[How to config and import datasets]]
+  * [[How to export datasets]]
+  * [[How to use SQL commands]]
+
+* [[Benchmarking]] (for project's decisions and rationale)
 
 ---------
 
