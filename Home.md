@@ -1,5 +1,5 @@
 
-* [[GUIDE]] (How to's)
+* GUIDE, how to's:
 
   * [[How to config and import datasets]]
   * [[How to export datasets]]
