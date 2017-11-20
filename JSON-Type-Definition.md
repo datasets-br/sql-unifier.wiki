@@ -18,18 +18,54 @@ Other types, valid only for **output**:
 
 name|Description|about
 ----|--------|----
-*tab-aoa-header*|(tab-aoa for outrput) Same as *tab-aoa* JTD, with a header.|[ref](http://frictionlessdata.io/specs/tabular-data-resource/#json-tabular-data)
+*tabh-aoa*|*tabh* as "*tab* with header", for output. After header, same as *tab-aoa*.|[ref](http://frictionlessdata.io/specs/tabular-data-resource/#json-tabular-data)
 
 ## Examples
-All examples using near the same content.
+All examples using near the same content, except non-tabular JTD.
 
 ### json-ld
 
+```json
+{
+  "@context": "http://schema.org/",
+  "@type": "Person",
+  "name": "Jane Doe",
+  "jobTitle": "Professor",
+  "telephone": "(425) 123-4567",
+  "url": "http://www.janedoe.com"
+}
+```
+Any valid JSON-LD.
+
 ### objs-free
+```json
+{
+  "id": 123,
+  "person": {
+    "name": "Jane Doe",
+    "jobTitle": "Professor",
+    "telephone": "(425) 123-4567"
+  },
+  "url": "http://www.janedoe.com"
+}
+```
+Non-tabular, no limits to hierarchical levels.
 
 ### tab-1apr
+At SQL, suppose 2 rows at `dataset.big` 
+
+row | j
+----|--------
+1   | `[ 1, 2, 3, "x" ]`
+2   | `[ 4, 5, 6, "y" ]`
 
 ### tab-1opr
+At SQL, suppose 2 rows at `dataset.big`
+
+row | j
+----|--------
+1   | `{ "A": 1, "B": 2, "C": 3 }`
+2   | `{ "A": 4, "B": 5, "C": 6 }`
 
 ### tab-aoa
 
@@ -42,16 +78,6 @@ All examples using near the same content.
 
 The header stay at `dataset.meta`, indirectly at `info` or directly, cached as `kx_fields`. To output as *tab-aoa-header* use `SELECT dataset.f(j)`.
 
-### tab-aoa-header
-
-```json
-[
-  [ "A", "B", "C" ],
-  [ 1, 2, 3, "x" ],
-  [ 4, 5, 6, "y" ]
-]
-```
-
 ### tab-aoa-trans1
 
 ```json
@@ -59,6 +85,14 @@ The header stay at `dataset.meta`, indirectly at `info` or directly, cached as `
   [ "Prefeitura de Campinas", "2016-11-29", "XPTO suprimentos Ltda.", "ctr234", "545665", 
     "ab3456", "CGM - Controladoria Geral do Município"],
   [ "Prefeitura de Campinas", "2016-12-03", "Casas Bahia SA.", "ctr464", "736443", "bc1458", "CGM"]
+]
+```
+
+### tab-aoo
+```json
+[
+  { "A": 1, "B": 2, "C": 3 },
+  { "A": 4, "B": 5, "C": 6 }
 ]
 ```
 
@@ -75,8 +109,15 @@ The header stay at `dataset.meta`, indirectly at `info` or directly, cached as `
  }
 ]
 ```
+### tabh-aoa
 
-### tab-aoo
+```json
+[
+  [ "A", "B", "C" ],
+  [ 1, 2, 3, "x" ],
+  [ 4, 5, 6, "y" ]
+]
+```
 
 ------
 
