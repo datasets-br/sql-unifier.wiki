@@ -1,0 +1,3 @@
+....
+
+For other informations, see [src/README.md](https://github.com/datasets-br/sql-unifier/tree/master/src/README.md).
