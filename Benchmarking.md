@@ -121,4 +121,4 @@ All are with no indexation. Conclusions:
 
 * with `world_cities*` (23018 rows, 4 cols): medium performance for JSON's, and comparing JSON-array with JSON-rows, no expressive advantage for rows.
 
-General conclusion: lets use JSONb-array. When really need perfornace, materialize the view.  
+General conclusion: lets use **"one tabular JSONb for all dataset, an JSON-array-of-arrays"** (the JTD label "tab-aoa"). <br/>And, when really need perfornace, materialize the VIEW.
