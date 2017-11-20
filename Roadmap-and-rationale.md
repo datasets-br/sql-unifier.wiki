@@ -1,6 +1,8 @@
 
 ## Presention and rationale
-...[link-to](.#rodadmap-and-rationale)
+
+...Some "what-and-why" items, explaining project's moivation... Or jump to [roadmap](#rodadmap-and-rationale).
+
 ### WHAT
 
 * Transfer *standard Datasets* to a PostgreSQL database, transforming it into fast, reliable and compact data-representations (CSV lines as JSONb arrays).
@@ -35,7 +37,11 @@
 
 1. Consensus about a "SQL-kernel" framework to do all basic things.
 
+2. Test with all 
+
 2. Test with other people and import/expot/analyse tools as CSVkit or Goodtables.
+
+3. Test with all datasets of http://github.com/datasets
 
 3. API: consuming online the datasets by GraphQL's interface of [PostGraphQL project](https://github.com/postgraphql/postgraphql)... Or others like http://postgrest.com
 
