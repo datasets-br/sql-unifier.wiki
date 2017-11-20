@@ -1,5 +1,8 @@
 ## Remembers
-* Transform intenal dataset hierarchy representation (pointerns) into JSON: https://stackoverflow.com/a/24610926/287948
+* Transform intenal dataset hierarchy representation (pointerns) into JSON: 
+    1. lead() and lag() as lateral, https://stackoverflow.com/a/24610926/287948
+    2. EXTENSION ltree, https://www.postgresql.org/docs/current/static/ltree.html
+    3. WITH RECURSIVE, https://coderwall.com/p/whf3-a/hierarchical-data-in-postgres
 
 * Adaptation context for a project: https://github.com/frictionlessdata/tableschema-php/issues/35
 
