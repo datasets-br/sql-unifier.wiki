@@ -52,7 +52,7 @@ Any valid JSON-LD.
 Non-tabular, no limits to hierarchical levels.
 
 ### tab-1apr
-At SQL, suppose 2 rows at `dataset.big` 
+At SQL, suppose 2 rows of `dataset.big`, and its JSONb attribute `j`,
 
 row | j
 ----|--------
@@ -60,7 +60,7 @@ row | j
 2   | `[ 4, 5, 6, "y" ]`
 
 ### tab-1opr
-At SQL, suppose 2 rows at `dataset.big`
+At SQL, suppose 2 rows of `dataset.big`, and its JSONb attribute `j`,
 
 row | j
 ----|--------
