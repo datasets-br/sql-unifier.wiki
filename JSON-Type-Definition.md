@@ -64,8 +64,8 @@ At SQL, suppose 2 rows at `dataset.big`
 
 row | j
 ----|--------
-1   | `{ "A": 1, "B": 2, "C": 3 }`
-2   | `{ "A": 4, "B": 5, "C": 6 }`
+1   | `{ "A":1, "B":2, "C":3, "S":"x" }`
+2   | `{ "A":4, "B":5, "C":6, "S":"y" }`
 
 ### tab-aoa
 
@@ -91,8 +91,8 @@ The header stay at `dataset.meta`, indirectly at `info` or directly, cached as `
 ### tab-aoo
 ```json
 [
-  { "A": 1, "B": 2, "C": 3 },
-  { "A": 4, "B": 5, "C": 6 }
+  { "A": 1, "B": 2, "C": 3, "S":"x" },
+  { "A": 4, "B": 5, "C": 6, "S":"y" }
 ]
 ```
 
@@ -113,7 +113,7 @@ The header stay at `dataset.meta`, indirectly at `info` or directly, cached as `
 
 ```json
 [
-  [ "A", "B", "C" ],
+  [ "A", "B", "C", "S" ],
   [ 1, 2, 3, "x" ],
   [ 4, 5, 6, "y" ]
 ]
