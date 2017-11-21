@@ -4,7 +4,7 @@
   * [[2. How to import datasets]]
   * [[3. How to use SQL framework]]
   * [[4. How to export datasets]]
-  * [[5. The sql-unifier architecture]]
+  * [[5. The SQL-dataset-unifier architecture]]
 
 * [[Roadmap and rationale]]
 
