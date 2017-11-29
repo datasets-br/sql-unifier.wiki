@@ -1,3 +1,27 @@
+## Lembrete queries Lex
+
+```sql
+DROP SCHEMA IF EXISTS lextmp CASCADE;
+CREATE SCHEMA lextmp;
+
+CREATE VIEW lextmp.state AS 
+   SELECT 'br;'||lexlabel as urn_jur, subdivision 
+   FROM dataset.vw_br_state_codes
+;
+CREATE VIEW lextmp.city AS
+  SELECT c.*, x.urn_jur||';'||c.lexlabel as urn_jur
+  FROM dataset.vw2_br_city_codes c  INNER JOIN lextmp.state x
+       ON  x.subdivision=c.state
+;
+
+CREATE VIEW lextmp.city_synonyms AS
+  SELECT c.*, x.urn_jur as state_lexlabel, 
+                 x.urn_jur ||';'|| lib.name2lex(synonym) as urn_jur
+  FROM dataset.vw2_br_city_synonyms c  INNER JOIN lextmp.state x
+       ON  x.subdivision=c.state
+;
+```
+
 ## Remembers
 * Transform intenal dataset hierarchy representation (pointerns) into JSON: 
     1. lead() and lag() as lateral, https://stackoverflow.com/a/24610926/287948
