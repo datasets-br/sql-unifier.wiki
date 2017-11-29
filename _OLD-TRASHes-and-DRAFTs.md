@@ -1,4 +1,5 @@
 ## Lembrete queries Lex
+Falta `lib.name2lex()`  e adaptar/revisar resto do lembrete de https://github.com/okfn-brasil/lexml-vocabulary/issues/7
 
 ```sql
 DROP SCHEMA IF EXISTS lextmp CASCADE;
@@ -6,14 +7,13 @@ CREATE SCHEMA lextmp;
 
 CREATE VIEW lextmp.state AS 
    SELECT 'br;'||lexlabel as urn_jur, subdivision 
-   FROM dataset.vw_br_state_codes
+   FROM dataset.vw2_br_state_codes
 ;
 CREATE VIEW lextmp.city AS
   SELECT c.*, x.urn_jur||';'||c.lexlabel as urn_jur
   FROM dataset.vw2_br_city_codes c  INNER JOIN lextmp.state x
        ON  x.subdivision=c.state
 ;
-
 CREATE VIEW lextmp.city_synonyms AS
   SELECT c.*, x.urn_jur as state_lexlabel, 
                  x.urn_jur ||';'|| lib.name2lex(synonym) as urn_jur
