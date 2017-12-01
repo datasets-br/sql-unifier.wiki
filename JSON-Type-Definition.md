@@ -4,6 +4,7 @@ Standard [JSON-schemas](http://json-schema.org) used in the `j` attribute of `da
 
 name|Description|about
 ----|--------|----
+*bag*|JSON Bag ([multiset](https://en.wikipedia.org/wiki/Multiset)), pairs of element-multiplicity. For optimized access and specific operations.  |  [ref](https://github.com/datasets-br/sql-json-bags)
 *tab-aoa*|JSON Tabular Array of Array-rows, one SQL field with all rows. Separated header. Best.|[ref](http://frictionlessdata.io/specs/tabular-data-resource/#json-tabular-data)
 *tab-1apr*|Tabular, distributed in many SQL rows, one JSON-array per SQL-row.|[ref]()
 *objs-free*|Objects, free-structure, all dataset in only one JSON set of objects. Non tabular (ex. free taxonomy)|
@@ -22,6 +23,16 @@ name|Description|about
 
 ## Examples
 All examples using near the same content, except non-tabular JTD.
+
+### bag
+A typical list of sample-frequency in statistical data, or element-multiplicity in generalized sets.
+```json
+{
+  "maria": 909900,
+  "josé": 9221,
+  "carolina": 500
+}
+```
 
 ### json-ld
 
