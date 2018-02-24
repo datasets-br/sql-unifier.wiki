@@ -10,6 +10,8 @@
 
 * [[Benchmarking]] (for project's decisions and rationale)
 
+* Jupyter psql! https://github.com/bgschiller/postgres_kernel
+
 ---------
 
 [[_OLD TRASHes and DRAFTs]]
