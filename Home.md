@@ -10,7 +10,7 @@
 
 * [[Benchmarking]] (for project's decisions and rationale)
 
-* Jupyter psql! https://github.com/bgschiller/postgres_kernel
+* Jupyter psql! https://github.com/bgschiller/postgres_kernel<br/> Option for use with PANDAS, [connect PostgreSQL to jupyter-notebooks](https://www.compose.com/articles/getting-started-with-compose-postgresql-and-jupyter-notebooks/).
 
 ---------
 
