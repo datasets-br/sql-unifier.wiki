@@ -35,13 +35,15 @@ SELECT * FROM crosstab(
 ;
 ```
 ### Building a tabular JSON 
-The aim is to use JSONb array (1 row with all dataset)... But is interesting to see also the JSON-objects convertion:
+The aim is to use JSONb array (1 row with all dataset)... But is interesting to see also the single-JSON-array and JSON-objects convertion:
 
+```sql
+CREATE TABLE jobjs as  -- setof json objects
+  SELECT to_jsonb(t4) FROM  t4;
+CREATE TABLE jarrs as  -- setof json arrays
+  SELECT json_build_array(timeof, entity, status, ct) as r FROM  t4; 
 ```
-CREATE TABLE jobjs as SELECT to_jsonb(t4) FROM  t4; -- setof json objects
-CREATE TABLE jarrs as SELECT json_build_array(timeof, entity, status, ct) as r FROM  t4; 
-```
-We can obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`. 
+We can the aimed obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`. 
 By other hand, `jobjs` is the simplest and not need previous knowledge about column names (imagine 100 or more columns), so another strategy is to build a function that build the JSONb array from any table.
 
 ### Example 1
