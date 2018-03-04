@@ -14,6 +14,8 @@
 
 * This project is also an answer for questions like "how to use PostgreSQL with a lot of columns?" (ex.  [stackoverflow-ref1](https://stackoverflow.com/questions/12606842/what-is-the-maximum-number-of-columns-in-a-postgresql-select-query)).
 
+* ... seems also the easiest way to rename columns and *transpose* (crosstab) tabular data. (see [difficulties here](https://stackoverflow.com/a/14087244/287948)).
+
 ---------
 
 [[_OLD TRASHes and DRAFTs]]
