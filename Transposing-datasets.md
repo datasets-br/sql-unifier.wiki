@@ -20,7 +20,7 @@ timeof      | entity | status | ct
  2012-01-02 | b      |      1 |  3
  2012-01-02 | c      |      0 |  4
 
-### Example 0
+### Example 0 - As spreadsheet
 
 Transposing at spreadsheet (*non-SQL*), 
 
@@ -32,7 +32,7 @@ status	|1|0|1|0
 ct	|1||2|3|4
 
 
-### Example 1
+### Example 1 - Grouping by restriction 
 
 Section       | Attribute | 1 | 0 
 --------------|-----------|---|---
@@ -48,7 +48,7 @@ Section       | Attribute | 1 | 0
  AS ct ("Section" timestamp, "Attribute" character, "1" int, "0" int);
 ```
 
-### Example 2
+### Example 2 - Classification
 
 Attribute |       Section       | status_1 | status_0 
 -----------|---------------------|----------|----------
