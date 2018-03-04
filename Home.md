@@ -12,6 +12,8 @@
 
 * Jupyter psql! https://github.com/bgschiller/postgres_kernel<br/> Option for use with PANDAS, [connect PostgreSQL to jupyter-notebooks](https://www.compose.com/articles/getting-started-with-compose-postgresql-and-jupyter-notebooks/).
 
+* This project is also an answer for questions like "how to use PostgreSQL with a lot of columns?" (ex.  [stackoverflow-ref1](https://stackoverflow.com/questions/12606842/what-is-the-maximum-number-of-columns-in-a-postgresql-select-query)).
+
 ---------
 
 [[_OLD TRASHes and DRAFTs]]
