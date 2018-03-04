@@ -114,3 +114,9 @@ See [ref1](https://stackoverflow.com/questions/44209460/how-to-transpose-two-dim
 ### Example-1
 
 ### Example-2
+
+--------------
+
+## Some other links
+* http://bender.io/2016/09/18/dynamic-pivot-tables-with-json-and-postgresql/
+* ...
