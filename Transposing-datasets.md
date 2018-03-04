@@ -92,10 +92,13 @@ We can the aimed obtaim the full array by <br/>`SELECT to_jsonb(array_agg(r)) as
 
 By other hand, `jobjs` is the simplest and not need previous knowledge about column names (imagine 100 or more columns), so another strategy is to build a function that build the JSONb array from any table.
 
-...
+```sql
+-- falta agrupar por linhas
+SELECT  array_agg(value)
+FROM jobjs, LATERAL jsonb_each(robj) t(key,value);
+```
 
-
-Exploding in key-value pairs 
+... Remembering that, to analyse... Only Exploding in key-value pairs 
 ```sql
 SELECT  key,value
 FROM jobjs, LATERAL jsonb_each(robj) t(key,value);
