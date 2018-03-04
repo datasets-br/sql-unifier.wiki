@@ -79,7 +79,17 @@ CREATE TABLE jobjs as  -- setof json objects
 CREATE TABLE jarrs as  -- setof json arrays
   SELECT json_build_array(timeof, entity, status, ct) as r FROM  t4; 
 ```
-We can the aimed obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`. 
+We can the aimed obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`, that results in 
+
+```json
+[
+ ["2012-01-01", "a", 1, 1], 
+ ["2012-01-01", "a", 0, 2], 
+ ["2012-01-02", "b", 1, 3], 
+ ["2012-01-02", "c", 0, 4]
+]
+```
+
 By other hand, `jobjs` is the simplest and not need previous knowledge about column names (imagine 100 or more columns), so another strategy is to build a function that build the JSONb array from any table.
 
 ## The JSON transpose
