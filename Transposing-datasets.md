@@ -34,3 +34,36 @@ SELECT * FROM crosstab(
    ,"status_0" int)
 ;
 ```
+### Building a tabular JSON 
+The aim is to use JSONb array (1 row with all dataset)... But is interesting to see also the JSON-objects convertion:
+
+```
+CREATE TABLE jobjs as SELECT to_jsonb(t4) FROM  t4; -- setof json objects
+CREATE TABLE jarrs as SELECT json_build_array(timeof, entity, status, ct) as r FROM  t4; 
+```
+We can obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`. 
+By other hand, `jobjs` is the simplest and not need previous knowledge about column names (imagine 100 or more columns), so another strategy is to build a function that build the JSONb array from any table.
+
+### Example 1
+
+Section       | Attribute | 1 | 0 
+---------------------|-----------|---|---
+ 2012-01-01 00:00:00 | a         | 1 | 2
+ 2012-01-02 00:00:00 | b         | 3 | 4
+
+### Example 2
+
+Attribute |       Section       | status_1 | status_0 
+-----------|---------------------|----------|----------
+ a         | 2012-01-01 00:00:00 |        1 |        2
+ b         | 2012-01-02 00:00:00 |        3 |         
+ c         | 2012-01-02 00:00:00 |          |        4
+
+## The JSON transpose
+See [ref1](https://stackoverflow.com/questions/44209460/how-to-transpose-two-dimension-arrays-in-postgresql) and [ref2](https://dba.stackexchange.com/questions/46739/transpose-two-dimensional-array-from-n-rows-to-2-columns) for usual array algorithm for transpose.
+ 
+### Example-0
+
+### Example-1
+
+### Example-2
