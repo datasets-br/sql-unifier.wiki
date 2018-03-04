@@ -75,11 +75,11 @@ The aim is to use JSONb array (1 row with all dataset)... But is interesting to 
 
 ```sql
 CREATE TABLE jobjs as  -- setof json objects
-  SELECT to_jsonb(t4) FROM  t4;
+  SELECT to_jsonb(t4) as robj FROM  t4;
 CREATE TABLE jarrs as  -- setof json arrays
   SELECT json_build_array(timeof, entity, status, ct) as r FROM  t4; 
 ```
-We can the aimed obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`, that results in 
+We can the aimed obtaim the full array by <br/>`SELECT to_jsonb(array_agg(r)) as j_array FROM  jarrs`, that results in 
 
 ```json
 [
@@ -91,6 +91,15 @@ We can the aimed obtaim the full array by `SELECT to_jsonb(array_agg(r)) as j_ar
 ```
 
 By other hand, `jobjs` is the simplest and not need previous knowledge about column names (imagine 100 or more columns), so another strategy is to build a function that build the JSONb array from any table.
+
+...
+
+
+Exploding in key-value pairs 
+```sql
+SELECT  key,value
+FROM jobjs, LATERAL jsonb_each(robj) t(key,value);
+```
 
 ## The JSON transpose
 See [ref1](https://stackoverflow.com/questions/44209460/how-to-transpose-two-dimension-arrays-in-postgresql) and [ref2](https://dba.stackexchange.com/questions/46739/transpose-two-dimensional-array-from-n-rows-to-2-columns) for usual array algorithm for transpose.
